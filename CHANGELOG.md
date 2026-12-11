@@ -21,6 +21,16 @@ Major changes from the report, oldest first.
 
 - **2026-07-31** the proposed ideas of reachability in the report aren't entirely accurate - their lean formalisation is actually to do with reference chains, so I've renamed them to `_Referencable` instead of `_Reachable`. There is a separate `_Reachable`. The main difference between these two is that whereas `_Referencable` stops as soon as it meets a region reference, `_Reachable` can continue, provided that the region is closed. There is a point to be made here about how separating regions and objects leads to this.
 
+- **2026-08-01** suspended regions - proved that no operation changes the stack-reachability of an object in a suspended frame's region.
+
+- **2026-08-01** `CR3` - proved that every operation preserves `FrameReachable_at_later_frame_implies_FrameReachable_at_frame`, the `Reachable` version of `CR3`.
+
+- **2026-08-02** `ReachableStep` - a step out of a closed region's `RId` now lands on the region's bridge object itself, rather than skipping straight into one of its fields. this makes the bridge hop an explicit edge in a chain.
+
+- **2026-08-02** `CR6` - proved: for a closed region whose `RId` is stack-reachable, an object inside it is stack-reachable iff it is region-reachable. also proved its companion: if a closed region isn't stack-reachable, nothing inside it is.
+
+- **2026-08-11** `Referencable` is deprecated in favour of `Reachable`. `ReachableStep` can do everything `RefStep` can, and can also step into a closed region's bridge object, so `Referencable` is removed from the default build (deleted entirely on 2026-11-26).
+
 - **2026-11-24** lean upgrade - bumped from `v4.29.0-rc6` to `v4.36.0`, with mathlib pinned to its `v4.36.0` tag so `lake update` can no longer silently move it onto a newer toolchain. proofs were only patched for upstream API changes, no statements changed.
 
 - **2026-11-26** cleanup - the deprecated `Referencable` layer is deleted, leaving `Reachable` as the only notion of reachability. `Gc.lean` now imports every top-level module, so a bare `lake build` checks the whole development.
