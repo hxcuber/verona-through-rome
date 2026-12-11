@@ -1,6 +1,6 @@
 Verona through Rome
 ---
-A continuation of my final year project from Imperial, 25-26: an alternative Lean4 formalisation of a Verona's region-based memory model.
+A continuation of my final year project from Imperial, 25-26: an alternative Lean4 formalisation of Verona's region-based memory model.
 
 Changes from the report are logged in [CHANGELOG.md](CHANGELOG.md).
 
